@@ -1,5 +1,5 @@
-#include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <GL/gl.h>
 #include <iostream>
 
 int main() {
@@ -14,11 +14,7 @@ int main() {
     }
     glfwMakeContextCurrent(window);
 
-    // 3. Inisialisasi GLAD
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-        std::cout << "Gagal menginisialisasi GLAD!" << std::endl;
-        return -1;
-    }
+    // 3. No GL loader used (using system OpenGL headers)
 
     // 4. Main Loop
     while (!glfwWindowShouldClose(window)) {

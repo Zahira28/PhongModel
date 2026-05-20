@@ -1,5 +1,5 @@
 #pragma once
-#include <glad/glad.h>
+#include "glad/glad.h"
 #include <glm/glm.hpp>
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>
@@ -61,8 +61,8 @@ private:
         std::vector<unsigned int> indices;
 
         for (unsigned int i = 0; i < mesh->mNumVertices; i++) {
-            Vertex vertex;
-            glm::vec3 vector;
+            Vertex vertex{};
+            glm::vec3 vector(0.0f);
 
             // 1. Posisi Vertex
             vector.x = mesh->mVertices[i].x;
@@ -80,10 +80,7 @@ private:
 
             // 3. Koordinat Tekstur / UV
             if (mesh->mTextureCoords[0]) {
-                glm::vec2 vec;
-                vec.x = mesh->mTextureCoords[0][i].x;
-                vec.y = mesh->mTextureCoords[0][i].y;
-                vertex.TexCoords = vec;
+                vertex.TexCoords = glm::vec2(mesh->mTextureCoords[0][i].x, mesh->mTextureCoords[0][i].y);
             }
             else {
                 vertex.TexCoords = glm::vec2(0.0f, 0.0f);

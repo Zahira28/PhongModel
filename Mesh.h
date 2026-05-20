@@ -1,5 +1,5 @@
 #pragma once
-#include <glad/glad.h>
+#include "glad/glad.h"
 #include <glm/glm.hpp>
 #include <vector>
 #include <string>
@@ -15,12 +15,13 @@ class Mesh {
 public:
     std::vector<Vertex>       vertices;
     std::vector<unsigned int> indices;
-    unsigned int VAO, VBO, EBO;
+    unsigned int VAO = 0;
+    unsigned int VBO = 0;
+    unsigned int EBO = 0;
 
     // Constructor untuk inisialisasi mesh
-    Mesh(std::vector<Vertex> vertices, std::vector<unsigned int> indices) {
-        this->vertices = vertices;
-        this->indices = indices;
+    Mesh(const std::vector<Vertex>& vertices, const std::vector<unsigned int>& indices)
+        : vertices(vertices), indices(indices), VAO(0), VBO(0), EBO(0) {
         setupMesh();
     }
 
