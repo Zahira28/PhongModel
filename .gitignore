@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# JANGAN IGNORE FILE 3D DI FOLDER ASSETS!
+!assets/*.obj
+!assets/**/*.obj
