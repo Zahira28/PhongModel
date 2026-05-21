@@ -46,7 +46,7 @@ private:
         glEnableVertexAttribArray(0);
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)0);
 
-        // Atribut 1: Vertex Normal (Penting untuk Phong Lighting milik Orang 1)
+        // Atribut 1: Vertex Normal untuk Phong Lighting
         glEnableVertexAttribArray(1);
         glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(Vertex), (void*)offsetof(Vertex, Normal));
 

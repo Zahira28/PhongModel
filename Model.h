@@ -17,7 +17,7 @@ public:
     std::vector<Mesh> meshes;
     std::string directory;
 
-    // Fungsi utama yang akan dipanggil di main.cpp untuk meload model Audi R8
+    // Fungsi utama yang akan dipanggil di main.cpp untuk meload model objek
     void loadModel(std::string const& path) {
         Assimp::Importer importer;
         // aiProcess_Triangulate: Memastikan semua poligon dibentuk jadi segitiga
@@ -34,7 +34,7 @@ public:
         processNode(scene->mRootNode, scene);
     }
 
-    // Fungsi untuk merender semua sub-mesh yang ada di dalam model mobil
+    // Fungsi untuk merender semua sub-mesh yang ada di dalam model objek
     void Draw() {
         for (unsigned int i = 0; i < meshes.size(); i++) {
             glBindVertexArray(meshes[i].VAO);
@@ -44,7 +44,7 @@ public:
     }
 
 private:
-    // Menelusuri semua komponen object (misal bodi, ban, dll secara hierarki)
+    // Menelusuri semua komponen object
     void processNode(aiNode* node, const aiScene* scene) {
         for (unsigned int i = 0; i < node->mNumMeshes; i++) {
             aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
@@ -55,7 +55,7 @@ private:
         }
     }
 
-    // Mengonversi data mentah Assimp menjadi struct Vertex OpenGL milik kita
+    // Mengonversi data mentah Assimp menjadi struct Vertex OpenGL
     Mesh processMesh(aiMesh* mesh, const aiScene* scene) {
         std::vector<Vertex> vertices;
         std::vector<unsigned int> indices;
@@ -70,7 +70,7 @@ private:
             vector.z = mesh->mVertices[i].z;
             vertex.Position = vector;
 
-            // 2. Vektor Normal (Penting untuk Phong Lighting milik Orang 1!)
+            // 2. Vektor Normal untuk Phong Lighting
             if (mesh->HasNormals()) {
                 vector.x = mesh->mNormals[i].x;
                 vector.y = mesh->mNormals[i].y;
